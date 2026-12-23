@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07080b;
+  --foreground: #f4efe6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-fraunces);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(232, 184, 109, 0.08), transparent 32%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-fraunces), serif;
+}
+
+::selection {
+  background: #e8b86d;
+  color: #1a1208;
+}
