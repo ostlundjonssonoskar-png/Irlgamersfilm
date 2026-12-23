@@ -24,6 +24,7 @@ export function CalendarBoard() {
           <button
             key={item}
             type="button"
+            aria-pressed={platform === item}
             onClick={() => setPlatform(item)}
             className={`rounded-full px-4 py-1.5 text-sm ${
               platform === item ? "bg-[#ff4d3a] text-white" : "bg-white/8 text-white/80 hover:bg-white/12"

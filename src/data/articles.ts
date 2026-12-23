@@ -734,6 +734,7 @@ export const ARTICLES: Article[] = [
     publishedAt: "2026-12-09",
     readingMinutes: 6,
     cover: "steel",
+    game: "PlayStation 5 och Xbox",
     facts: [
       { label: "Plattformar", value: "PlayStation 5, Xbox Series X/S" },
       { label: "Nivå", value: "Alla" },

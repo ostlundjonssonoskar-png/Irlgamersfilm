@@ -49,7 +49,7 @@ export function Header() {
           aria-controls="mobilmeny"
           onClick={() => setOpen((value) => !value)}
         >
-          Meny
+          {open ? "Stäng" : "Meny"}
         </button>
       </div>
       {open ? (

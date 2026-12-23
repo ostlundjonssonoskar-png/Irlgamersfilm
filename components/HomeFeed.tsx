@@ -99,6 +99,7 @@ export function HomeFeed() {
             <button
               key={item}
               type="button"
+              aria-pressed={category === item}
               onClick={() => setCategory(item)}
               className={`rounded-full px-4 py-1.5 text-sm ${
                 category === item ? "bg-[#ff4d3a] text-white" : "bg-white/8 text-white/80 hover:bg-white/12"
@@ -114,6 +115,7 @@ export function HomeFeed() {
             <button
               key={item}
               type="button"
+              aria-pressed={platform === item}
               onClick={() => setPlatform(item)}
               className={`rounded-full px-3 py-1 text-xs ${
                 platform === item ? "bg-white text-[#08090d]" : "border border-white/15 text-white/70"
