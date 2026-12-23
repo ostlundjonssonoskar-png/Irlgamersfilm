@@ -1,6 +1,6 @@
-# IRLGamers Film
+# IRLGamers Spelnyheter
 
-Svensk streamingsajt för **irlgamers.com/film**. Katalogen innehåller svenska filmer och serier med avsnitt, en videospelare med kvalitetsväljare, tre prenumerationsplaner och 48-timmars hyrfilm. Uppspelning kräver en aktiv plan eller, för filmer, en aktiv hyra.
+Svensk spelnyhetssajt för **irlgamers.com**. Här finns nyheter, recensioner, esport, guider och en spelkalender med kommande släpp.
 
 ## Köra lokalt
 
@@ -9,31 +9,18 @@ npm install
 npm run dev
 ```
 
-Öppna [http://localhost:3000](http://localhost:3000) eller [http://localhost:3000/film](http://localhost:3000/film).
+Öppna [http://localhost:3000](http://localhost:3000).
 
 ## Sidor
 
-- `/` och `/film` — startsida och katalog
-- `/film/[slug]` — detaljsida med spelare, och för serier säsong och avsnitt
-- `/film/planer` — prenumerationsplaner, månadsvis eller årsvis
-- `/film/kassa` — testkassa utan riktig betalning
-- `/film/hyra` — testhyra av en film i 48 timmar
-- `/film/hyrfilmer` — aktiva hyror och återstående tid
-- `/film/konto` — aktiv plan och hyror, sparade i webbläsaren
+- `/` — startsida med huvudnyhet, senaste nytt, hetast just nu, sök och filter
+- `/nyheter/[slug]` — artikelsida med brödtext, faktaruta, betyg för recensioner och relaterade artiklar
+- `/kalender` — kommande spelsläpp med plattformsfilter
+- `/film` och äldre filmsidor omdirigeras till `/`
 
-## Planer
+## Lägga till innehåll
 
-| Plan | Månad | År | Uppspelning |
-| --- | --- | --- | --- |
-| 720p med reklam | 29 kr | 100 kr | Max 720p, reklam före och under visning |
-| 1080p | 79 kr | 300 kr | Upp till 1080p, reklamfritt |
-| 4K | 130 kr | 500 kr | Upp till 4K, reklamfritt |
-
-Planen sparas i `localStorage` så att du kan byta nivå och direkt se skillnaden i spelaren.
-
-## Hyrfilm
-
-Varje film har ett hyrpris, 39 kr eller 49 kr. Hyran gäller i 48 timmar från köpet, sparas lokalt med `expiresAt` och låser upp just den filmen reklamfritt i upp till 4K. När tiden går ut visas betalväggen igen.
+Artiklar ligger i `src/data/articles.ts`. Spelsläpp ligger i `src/data/releases.ts`. Lägg till ett nytt objekt i rätt lista, med unik `slug`, så dyker innehållet upp på sajten.
 
 ## Bygga
 

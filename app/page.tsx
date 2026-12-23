@@ -1,5 +1,5 @@
-import { CatalogHome } from "@/components/CatalogHome";
+import { HomeFeed } from "@/components/HomeFeed";
 
 export default function HomePage() {
-  return <CatalogHome />;
+  return <HomeFeed />;
 }

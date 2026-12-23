@@ -1,44 +1,40 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { RentalProvider } from "@/components/RentalProvider";
-import { SubscriptionProvider } from "@/components/SubscriptionProvider";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const barlow = Barlow_Condensed({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://irlgamers.com"),
   title: {
-    default: "IRLGamers Film · irlgamers.com/film",
-    template: "%s · IRLGamers Film",
+    default: "IRLGamers Spelnyheter · irlgamers.com",
+    template: "%s · IRLGamers Spelnyheter",
   },
   description:
-    "Se svenska filmer och svenska serieavsnitt på IRLGamers Film. Skaffa 720p, 1080p eller 4K, eller hyr en film i 48 timmar på irlgamers.com/film.",
+    "Svenska spelnyheter, recensioner, esport och guider. Följ de senaste släppen och läs IRLGamers Spelnyheter på irlgamers.com.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="sv" className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-[#07080b] text-[#f4efe6]">
-        <SubscriptionProvider>
-          <RentalProvider>
-            <Suspense fallback={<div className="h-[61px] border-b border-white/10" />}>
-              <Header />
-            </Suspense>
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </RentalProvider>
-        </SubscriptionProvider>
+    <html lang="sv" className={`${sourceSans.variable} ${barlow.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-[#08090d] text-[#f3f4f7]">
+        <Suspense fallback={<div className="h-[61px] border-b border-white/10" />}>
+          <Header />
+        </Suspense>
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

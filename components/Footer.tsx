@@ -2,27 +2,26 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-white/10 bg-[#050608]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div>
-          <p className="font-serif text-base text-[#f3e6c8]">IRLGamers Film</p>
-          <p>Svenska filmer och serier på irlgamers.com/film</p>
+    <footer className="mt-auto border-t border-white/10 bg-[#05060a]">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-white/60 sm:px-6 md:flex-row md:items-start md:justify-between">
+        <div className="max-w-md">
+          <p className="font-display text-xl text-white">IRLGamers Spelnyheter</p>
+          <p className="mt-2 leading-6">
+            Svenska spelnyheter, recensioner, esport och guider på irlgamers.com. Snabbt, läsbart och
+            byggt för både mobil och stor skärm.
+          </p>
         </div>
         <div className="flex flex-wrap gap-4">
-          <Link href="/film" className="hover:text-white">
-            Katalog
+          <Link href="/" className="hover:text-white">
+            Startsida
           </Link>
-          <Link href="/film/planer" className="hover:text-white">
-            Planer
-          </Link>
-          <Link href="/film/hyrfilmer" className="hover:text-white">
-            Mina hyrfilmer
-          </Link>
-          <Link href="/film/konto" className="hover:text-white">
-            Mitt konto
+          <Link href="/kalender" className="hover:text-white">
+            Spelkalender
           </Link>
         </div>
-        <p>Demokatalog med exempelströmmar. Ingen riktig betalning.</p>
+        <p className="max-w-xs leading-6">
+          Artiklarna är redaktionellt exempelmaterial. Inga riktiga köp eller användarkonton.
+        </p>
       </div>
     </footer>
   );
