@@ -2,24 +2,31 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { getPlaybackGrant, qualityAllowedForGrant } from "@/lib/access";
 import { clipSources } from "@/lib/catalog";
-import { QUALITY_ORDER, qualityAllowed } from "@/lib/plans";
-import type { ClipId, Quality } from "@/lib/types";
+import { QUALITY_ORDER } from "@/lib/plans";
+import type { Quality, Title } from "@/lib/types";
+import { Paywall } from "./Paywall";
+import { useRentals } from "./RentalProvider";
 import { useSubscription } from "./SubscriptionProvider";
 import { useBrowserOnly } from "./useBrowserOnly";
 
 type VideoPlayerProps = {
-  clip: ClipId;
+  title: Title;
+  clip: Title["clip"];
   heading: string;
   subheading?: string;
 };
 
-export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
+export function VideoPlayer({ title, clip, heading, subheading }: VideoPlayerProps) {
   useBrowserOnly();
-  const { plan, ready } = useSubscription();
+  const { plan, ready: planReady } = useSubscription();
+  const { getRental, ready: rentalReady, now } = useRentals();
+  const rental = getRental(title.slug);
+  const grant = getPlaybackGrant(title, plan, rental, now);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sources = clipSources(clip);
-  const maxQuality: Quality = plan?.quality ?? "720p";
+  const maxQuality: Quality = grant?.quality ?? "720p";
   const [quality, setQuality] = useState<Quality>(maxQuality);
   const [src, setSrc] = useState(sources[maxQuality]);
   const [playingAd, setPlayingAd] = useState(false);
@@ -76,8 +83,8 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
   }
 
   function handlePlayRequest() {
-    if (!plan) return;
-    if (plan.ads && !started) {
+    if (!grant) return;
+    if (grant.ads && !started) {
       startAd("pre");
       return;
     }
@@ -92,7 +99,7 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
 
   function handleTimeUpdate() {
     const video = videoRef.current;
-    if (!video || playingAd || !plan?.ads || midrollShown) return;
+    if (!video || playingAd || !grant?.ads || midrollShown) return;
     if (video.duration && video.currentTime / video.duration >= 0.45) {
       setMidrollShown(true);
       startAd("mid");
@@ -100,7 +107,7 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
   }
 
   function changeQuality(next: Quality) {
-    if (!qualityAllowed(plan, next)) {
+    if (!qualityAllowedForGrant(grant, next)) {
       setUpgradeFor(next);
       return;
     }
@@ -113,7 +120,7 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
     loadSource(sources[next], time, wasPlaying);
   }
 
-  if (!ready) {
+  if (!planReady || !rentalReady) {
     return (
       <div className="rounded-3xl border border-white/10 bg-black/40 p-8 text-white/70">
         Laddar spelaren…
@@ -121,22 +128,8 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
     );
   }
 
-  if (!plan) {
-    return (
-      <div className="rounded-3xl border border-[#e8b86d]/30 bg-[#14110c] p-8">
-        <h2 className="font-serif text-2xl text-[#f7efe0]">Välj en plan för att titta</h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-white/70">
-          Uppspelningen kräver en aktiv prenumeration. Du kan testa alla planer direkt, utan riktig
-          betalning, och se skillnaden i reklam och upplösning.
-        </p>
-        <Link
-          href="/film/planer"
-          className="mt-5 inline-flex rounded-full bg-[#e8b86d] px-5 py-2.5 text-sm font-semibold text-[#1a1208]"
-        >
-          Se prenumerationsplaner
-        </Link>
-      </div>
-    );
+  if (!grant) {
+    return <Paywall title={title} />;
   }
 
   return (
@@ -161,7 +154,7 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
             className="absolute inset-0 flex items-center justify-center bg-black/35"
           >
             <span className="rounded-full bg-[#e8b86d] px-6 py-3 text-sm font-semibold text-[#1a1208]">
-              {plan.ads ? "Spela upp med reklam" : "Spela upp"}
+              {grant.ads ? "Spela upp med reklam" : "Spela upp"}
             </span>
           </button>
         ) : null}
@@ -176,15 +169,12 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
         <div>
           <p className="font-medium text-white">{heading}</p>
           {subheading ? <p className="text-sm text-white/60">{subheading}</p> : null}
-          <p className="mt-1 text-xs text-white/50">
-            Aktiv plan: {plan.name}
-            {plan.ads ? " · reklam ingår" : " · reklamfritt"}
-          </p>
+          <p className="mt-1 text-xs text-white/50">{grant.label}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs uppercase tracking-[0.16em] text-white/50">Kvalitet</span>
           {QUALITY_ORDER.map((item) => {
-            const allowed = qualityAllowed(plan, item);
+            const allowed = qualityAllowedForGrant(grant, item);
             const active = quality === item && allowed;
             return (
               <button
@@ -210,8 +200,8 @@ export function VideoPlayer({ clip, heading, subheading }: VideoPlayerProps) {
       {upgradeFor ? (
         <div className="border-t border-[#e8b86d]/20 bg-[#14110c] px-4 py-4 text-sm text-white/80">
           <p>
-            {upgradeFor} ingår inte i din nuvarande plan ({plan.name}). Uppgradera för att låsa upp
-            högre upplösning{plan.ads ? " och reklamfri visning" : ""}.
+            {upgradeFor} ingår inte i din nuvarande åtkomst. Uppgradera planen för att låsa upp högre
+            upplösning{grant.ads ? " och reklamfri visning" : ""}.
           </p>
           <Link
             href="/film/planer"

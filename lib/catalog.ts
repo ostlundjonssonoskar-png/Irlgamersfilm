@@ -47,6 +47,7 @@ export const TITLES: Title[] = [
     rating: "Från 15 år",
     clip: "norr",
     featured: true,
+    rentalPriceSek: 49,
   },
   {
     slug: "sommar-vid-siljan",
@@ -60,6 +61,7 @@ export const TITLES: Title[] = [
     durationMin: 102,
     rating: "Från 7 år",
     clip: "kust",
+    rentalPriceSek: 39,
   },
   {
     slug: "skuggor-over-gamla-stan",
@@ -73,6 +75,7 @@ export const TITLES: Title[] = [
     durationMin: 114,
     rating: "Från 15 år",
     clip: "stad",
+    rentalPriceSek: 49,
   },
   {
     slug: "fika-med-farfar",
@@ -86,6 +89,7 @@ export const TITLES: Title[] = [
     durationMin: 96,
     rating: "Barntillåten",
     clip: "skog",
+    rentalPriceSek: 39,
   },
   {
     slug: "isbrytaren",
@@ -99,6 +103,7 @@ export const TITLES: Title[] = [
     durationMin: 111,
     rating: "Från 11 år",
     clip: "norr",
+    rentalPriceSek: 39,
   },
   {
     slug: "midnattssolens-barn",
@@ -112,6 +117,7 @@ export const TITLES: Title[] = [
     durationMin: 119,
     rating: "Från 15 år",
     clip: "norr",
+    rentalPriceSek: 49,
   },
   {
     slug: "laset-i-skargarden",
@@ -125,6 +131,7 @@ export const TITLES: Title[] = [
     durationMin: 104,
     rating: "Från 11 år",
     clip: "kust",
+    rentalPriceSek: 39,
   },
   {
     slug: "vinterbadarna",
@@ -138,6 +145,7 @@ export const TITLES: Title[] = [
     durationMin: 98,
     rating: "Från 7 år",
     clip: "kust",
+    rentalPriceSek: 39,
   },
   {
     slug: "koket-pa-hornsgatan",
@@ -151,6 +159,7 @@ export const TITLES: Title[] = [
     durationMin: 101,
     rating: "Från 7 år",
     clip: "stad",
+    rentalPriceSek: 49,
   },
   {
     slug: "sista-farjan-fran-visby",
@@ -164,6 +173,7 @@ export const TITLES: Title[] = [
     durationMin: 107,
     rating: "Från 11 år",
     clip: "kust",
+    rentalPriceSek: 39,
   },
   {
     slug: "tunnelbanan",

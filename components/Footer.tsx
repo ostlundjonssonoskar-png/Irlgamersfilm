@@ -15,6 +15,9 @@ export function Footer() {
           <Link href="/film/planer" className="hover:text-white">
             Planer
           </Link>
+          <Link href="/film/hyrfilmer" className="hover:text-white">
+            Mina hyrfilmer
+          </Link>
           <Link href="/film/konto" className="hover:text-white">
             Mitt konto
           </Link>
