@@ -46,6 +46,7 @@ export type Title = {
   rating: string;
   clip: ClipId;
   featured?: boolean;
+  rentalPriceSek?: number;
   seasons?: Season[];
 };
 
@@ -54,4 +55,13 @@ export type Subscription = {
   period: BillingPeriod;
   startedAt: string;
   email: string;
+};
+
+export type Rental = {
+  slug: string;
+  title: string;
+  priceSek: number;
+  email: string;
+  startedAt: string;
+  expiresAt: string;
 };

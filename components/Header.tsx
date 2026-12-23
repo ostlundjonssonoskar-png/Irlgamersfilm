@@ -3,22 +3,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import { useRentals } from "./RentalProvider";
 import { useSubscription } from "./SubscriptionProvider";
 import { useBrowserOnly } from "./useBrowserOnly";
 
 const NAV = [
   { href: "/film", label: "Katalog" },
   { href: "/film/planer", label: "Planer" },
+  { href: "/film/hyrfilmer", label: "Mina hyrfilmer" },
   { href: "/film/konto", label: "Konto" },
 ];
 
 function HeaderPlan() {
   useBrowserOnly();
   const { plan } = useSubscription();
+  const { active } = useRentals();
+  const rentalLabel =
+    active.length === 0 ? null : active.length === 1 ? "1 aktiv hyra" : `${active.length} aktiva hyror`;
   return (
     <div className="hidden text-right text-xs text-white/60 sm:block">
       <div className="uppercase tracking-[0.18em] text-[#e8b86d]">irlgamers.com/film</div>
       <div>{plan ? plan.name : "Ingen aktiv plan"}</div>
+      {rentalLabel ? <div className="text-[#e8b86d]">{rentalLabel}</div> : null}
     </div>
   );
 }
@@ -44,7 +50,9 @@ export function Header() {
                   (pathname.startsWith("/film/") &&
                     !pathname.startsWith("/film/planer") &&
                     !pathname.startsWith("/film/konto") &&
-                    !pathname.startsWith("/film/kassa"))
+                    !pathname.startsWith("/film/kassa") &&
+                    pathname !== "/film/hyra" &&
+                    !pathname.startsWith("/film/hyrfilmer"))
                 : pathname.startsWith(item.href);
             return (
               <Link

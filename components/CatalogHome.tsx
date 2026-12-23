@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { rentalStatusLabel } from "@/lib/access";
 import { GENRES, TITLES, clipSources, searchTitles, titleMeta } from "@/lib/catalog";
 import type { Genre, TitleKind } from "@/lib/types";
+import { useRentals } from "./RentalProvider";
 import { TitleCard } from "./TitleCard";
 
 const KIND_FILTERS: Array<{ id: "alla" | TitleKind; label: string }> = [
@@ -17,6 +19,7 @@ export function CatalogHome() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<"alla" | TitleKind>("alla");
   const [genre, setGenre] = useState<Genre | "Alla">("Alla");
+  const { active, now, ready } = useRentals();
 
   const featured = TITLES.find((title) => title.featured && title.kind === "film") ?? TITLES[0];
   const results = searchTitles(query, kind, genre);
@@ -44,8 +47,9 @@ export function CatalogHome() {
               Svenska filmer och serier, när du vill.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-white/75">
-              IRLGamers Film samlar svenska berättelser i en biokänsla för soffan. Välj plan, bläddra i
-              katalogen och spela upp filmer eller enskilda avsnitt.
+              IRLGamers Film samlar svenska berättelser i en biokänsla för soffan. Skaffa en plan för
+              hela katalogen, eller hyr en film i 48 timmar. Utan plan eller aktiv hyra är
+              uppspelningen låst.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -71,11 +75,42 @@ export function CatalogHome() {
         </div>
       </section>
 
+      {ready && active.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+          <div className="rounded-3xl border border-[#e8b86d]/25 bg-[#e8b86d]/8 p-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="font-serif text-2xl text-[#f7efe0]">Mina hyrfilmer</h2>
+                <p className="mt-1 text-sm text-white/65">Aktiva 48-timmarshyror och återstående tid.</p>
+              </div>
+              <Link href="/film/hyrfilmer" className="text-sm text-[#e8b86d]">
+                Visa alla hyror
+              </Link>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {active.map((rental) => (
+                <Link
+                  key={rental.slug}
+                  href={`/film/${rental.slug}`}
+                  className="rounded-2xl border border-white/10 bg-black/25 px-4 py-3"
+                >
+                  <p className="font-medium text-white">{rental.title}</p>
+                  <p className="mt-1 text-sm text-[#e8b86d]">{rentalStatusLabel(rental, now)}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="font-serif text-3xl text-[#f7efe0]">Katalogen</h2>
-            <p className="mt-1 text-sm text-white/60">Sök, filtrera och öppna en titel för att spela upp den.</p>
+            <p className="mt-1 text-sm text-white/60">
+              Filmer kan hyras i 48 timmar. Serier ingår i prenumerationen. Öppna en titel för att se
+              låsstatus eller spela upp.
+            </p>
           </div>
           <label className="block w-full max-w-md">
             <span className="sr-only">Sök i katalogen</span>
