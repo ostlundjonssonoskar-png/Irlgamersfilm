@@ -7,6 +7,7 @@ import { useState } from "react";
 const NAV = [
   { href: "/", label: "Nyheter" },
   { href: "/kalender", label: "Spelkalender" },
+  { href: "/nedladdningar", label: "Nedladdningar" },
 ];
 
 export function Header() {

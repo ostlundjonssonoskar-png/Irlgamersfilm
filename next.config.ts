@@ -11,6 +11,23 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        source: "/downloads/autounattend.xml",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="autounattend.xml"',
+          },
+          {
+            key: "Content-Type",
+            value: "application/xml; charset=utf-8",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
