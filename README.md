@@ -16,6 +16,7 @@ npm run dev
 - `/` — startsida med huvudnyhet, senaste nytt, hetast just nu, sök och filter
 - `/nyheter/[slug]` — artikelsida med brödtext, faktaruta, betyg för recensioner och relaterade artiklar
 - `/kalender` — kommande spelsläpp med plattformsfilter
+- `/nedladdningar` — nedladdning av `autounattend.xml` med guide för Windows-installationen
 - `/film` och äldre filmsidor omdirigeras till `/`
 
 ## Lägga till innehåll

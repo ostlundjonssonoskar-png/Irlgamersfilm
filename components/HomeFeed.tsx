@@ -77,6 +77,26 @@ export function HomeFeed() {
         </div>
       </section>
 
+      <section className="border-b border-white/10">
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+          <Link
+            href="/nedladdningar"
+            className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-[#10131a] p-5 transition hover:border-[#ff4d3a]/50 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#ff4d3a]">Nedladdningar</p>
+              <h2 className="mt-1 font-display text-2xl text-white">Windows-fil: autounattend.xml</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-white/65">
+                Ladda ner svarsfilen och lägg den i Windows-mappen innan installationen startar.
+              </p>
+            </div>
+            <span className="inline-flex rounded-full bg-[#ff4d3a] px-4 py-2 text-sm font-semibold text-white">
+              Till nedladdningen
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>

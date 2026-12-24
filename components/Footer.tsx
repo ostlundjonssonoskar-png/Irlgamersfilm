@@ -18,6 +18,9 @@ export function Footer() {
           <Link href="/kalender" className="hover:text-white">
             Spelkalender
           </Link>
+          <Link href="/nedladdningar" className="hover:text-white">
+            Nedladdningar
+          </Link>
         </div>
         <p className="max-w-xs leading-6">
           Artiklarna är redaktionellt exempelmaterial. Inga riktiga köp eller användarkonton.
