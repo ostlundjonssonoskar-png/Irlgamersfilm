@@ -87,11 +87,11 @@ export function HomeFeed() {
               <p className="text-xs uppercase tracking-[0.18em] text-[#ff4d3a]">Nedladdningar</p>
               <h2 className="mt-1 font-display text-2xl text-white">Windows-fil: autounattend.xml</h2>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-white/65">
-                Ladda ner svarsfilen och lägg den i Windows-mappen innan installationen startar.
+                Köp svarsfilen för 49 kr och lägg den i Windows-mappen innan installationen startar.
               </p>
             </div>
             <span className="inline-flex rounded-full bg-[#ff4d3a] px-4 py-2 text-sm font-semibold text-white">
-              Till nedladdningen
+              Till betalväggen
             </span>
           </Link>
         </div>

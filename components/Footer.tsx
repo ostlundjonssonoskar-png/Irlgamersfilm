@@ -23,7 +23,7 @@ export function Footer() {
           </Link>
         </div>
         <p className="max-w-xs leading-6">
-          Artiklarna är redaktionellt exempelmaterial. Inga riktiga köp eller användarkonton.
+          Artiklarna är redaktionellt exempelmaterial. Windows-filen säljs som engångsköp.
         </p>
       </div>
     </footer>

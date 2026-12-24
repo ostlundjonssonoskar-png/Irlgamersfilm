@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    "/api/downloads/autounattend": ["./private/autounattend.xml"],
+    "/nedladdningar": ["./private/autounattend.xml"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -10,23 +14,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async headers() {
-    return [
-      {
-        source: "/downloads/autounattend.xml",
-        headers: [
-          {
-            key: "Content-Disposition",
-            value: 'attachment; filename="autounattend.xml"',
-          },
-          {
-            key: "Content-Type",
-            value: "application/xml; charset=utf-8",
-          },
-        ],
-      },
-    ];
   },
   async redirects() {
     return [
